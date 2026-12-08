@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Take integers $0\\le k\\le n$.",
+      "id": "indices-and-weights",
+      "lean_fragment": "∀ (R : Type) [CommRing R] (k n : ℕ), k ≤ n → ∀ (x y : ℕ → R),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$2k+1,2k+3,\\ldots,2n+1$ sites in its successive rows",
+      "id": "retained-sites",
+      "lean_fragment": "Σ row : Fin (n + 1 - k), Fin (2 * (row.val + k) + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $m>0$, the diagonal block $T_m$ has entries $1$ between consecutive sites in both directions, $y_m$ at $(0,2m)$ and $x_m$ at $(2m,0)$.",
+      "id": "huckel-row-blocks",
+      "lean_fragment": "else if s = 0 ∧ t = 2 * m then y m\n  else if s = 2 * m ∧ t = 0 then x m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the block $R_m$ below the diagonal is $1$ at $(2j+1,2j)$ for $0\\le j<m$ and zero elsewhere.",
+      "id": "huckel-inter-row-blocks",
+      "lean_fragment": "if s % 2 = 1 ∧ s = t + 1 then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "x_{n-a}+y_{n-a} & a=b,",
+      "id": "pascal-diagonal",
+      "lean_fragment": "if i = j then x (n - i.val) + y (n - i.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(-1)^{b-a}\\binom{n-a}{b-a} y_{n-a} & a<b,",
+      "id": "pascal-upper",
+      "lean_fragment": "(-1 : R) ^ (j.val - i.val) * (Nat.choose (n - i.val) (j.val - i.val) : R) * y (n - i.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\binom{n-b}{a-b} x_{n-b} & a>b.",
+      "id": "pascal-lower",
+      "lean_fragment": "(Nat.choose (n - j.val) (i.val - j.val) : R) * x (n - j.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $\\det H_{k,n}(\\mathbf{x},\\mathbf{y})=\\det M_{k,n}$ for all sizes and all boundary weights.",
+      "id": "full-determinant-identity",
+      "lean_fragment": "(MolinariTrapezium.huckel k n x y).det = (MolinariTrapezium.reducedPascal k n x y).det",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f2576600fab0c348fcfb6ec72b754c0e79a8f559",
+  "reading": {
+    "en": {
+      "contribution": "The identity reduces a determinant of order (n+1)²−k² to one of order n+1−k while retaining both independent weight functions.",
+      "credit": "Luca Guido Molinari posed Conjecture 2 in 2022. The cited v2 gives examples in §5, related properties in §7, and finite reductions in §8. TrureTuring later proved the full identity in the pinned HoneycombTrapeziumHuckelDeterminant.result.",
+      "motivation": "Molinari replaces the Bloch boundary factors of a graphene triangle with free parameters for each row. Removing the first k rows gives the trapezium in Conjecture 2.",
+      "statement": "Let $H_{k,n}(\\mathbf{x},\\mathbf{y})$ be the Hückel matrix of the honeycomb trapezium with $2k+1,2k+3,\\ldots,2n+1$ sites in its successive rows. Its size is $(n+1)^2-k^2$. For $0\\le a,b\\le n-k$, let $M_{k,n}$ be the reduced Pascal matrix of size $n+1-k$ given by\n\n$$\n(M_{k,n})_{ab}=\\begin{cases}\nx_{n-a}+y_{n-a} & a=b,\\\\\n(-1)^{b-a}\\binom{n-a}{b-a} y_{n-a} & a<b,\\\\\n\\binom{n-b}{a-b} x_{n-b} & a>b.\n\\end{cases}\n$$\n\nProve that $\\det H_{k,n}(\\mathbf{x},\\mathbf{y})=\\det M_{k,n}$ for all sizes and all boundary weights.",
+      "title": "Molinari’s Conjecture 2 on the determinant of a honeycomb trapezium"
+    },
+    "zh": {
+      "contribution": "该恒等式将 (n+1)²−k² 阶行列式化为 n+1−k 阶行列式，保留两组独立行权。",
+      "credit": "Luca Guido Molinari 于 2022 年提出猜想 2。原文第 5 节给出实例，第 7 节证明相关性质，第 8 节给出有限规模的降阶计算。TrureTuring 的固定声明 HoneycombTrapeziumHuckelDeterminant.result 证明完整恒等式。",
+      "motivation": "Molinari 将石墨烯三角形的 Bloch 边界因子改为逐行独立的参数。删去前 k 行得到猜想 2 的蜂窝梯形。",
+      "statement": "设 $H_{k,n}(\\mathbf{x},\\mathbf{y})$ 为蜂窝梯形的 Hückel 矩阵。各行依次含 $2k+1,2k+3,\\ldots,2n+1$ 个格点，矩阵阶数为 $(n+1)^2-k^2$。对 $0\\le a,b\\le n-k$，定义 $n+1-k$ 阶约化 Pascal 矩阵 $M_{k,n}$ 如下。\n\n$$\n(M_{k,n})_{ab}=\\begin{cases}\nx_{n-a}+y_{n-a} & a=b,\\\\\n(-1)^{b-a}\\binom{n-a}{b-a} y_{n-a} & a<b,\\\\\n\\binom{n-b}{a-b} x_{n-b} & a>b.\n\\end{cases}\n$$\n\n证明对任意这样的尺寸和边界权均有 $\\det H_{k,n}(\\mathbf{x},\\mathbf{y})=\\det M_{k,n}$。",
+      "title": "Molinari 猜想 2：蜂窝梯形的行列式"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-181113-0CDF-MolinariConjecture2HoneycombTrapeziumDeterminant",
+  "review_scope": {
+    "boundary_cases": "k=0 yields the triangle of Conjecture 1, k=n yields a single retained graph row, and k=n=0 has a single graph site. The identity permits zero boundary weights.",
+    "correspondence": {
+      "conclusion": "For every retained honeycomb trapezium, its Hückel determinant equals the determinant of the displayed reduced Pascal matrix.",
+      "correspondence": "Use source row m=r+k for H and m=n−a for reduced index a. The row blocks retain the source orientations and the two reduced off-diagonal cases use the corresponding row weight.",
+      "definitions": "Site selects the retained sites, horizontal and vertical give the original blocks, huckel assembles those blocks, and reducedPascal implements each case of the displayed binomial matrix.",
+      "hypotheses": "The indices satisfy 0 ≤ k ≤ n and all row weights are independent. Lean treats the formula as a polynomial identity in a commutative ring.",
+      "reviewer": "site-review-UGEQLMZ8VPWvk4KR02OlzGH8xr8KroxBSrAV5n06zeY",
+      "scope": "The full arbitrary-size and arbitrary-row-weight Conjecture 2. The original scalar setting is covered by its commutative-ring polynomial form.",
+      "source_statement": "Luca Guido Molinari, arXiv:2206.14428v2, §5, p. 9, Conjecture 2. The blocks are defined in §3, p. 4. The same conjecture is present in v1, §5."
+    },
+    "dependencies": "The target uses Mathlib matrices, determinants and natural binomial coefficients. The full proof uses the fixed TrureTuring declaration at 9bab5c7c2519d9d1788252cc833805f4da5c33fa.",
+    "domains": "Natural size and site indices, finite square matrices, and two independent functions ℕ → R for a commutative ring R : Type.",
+    "nonvacuity": "The index ranges are inhabited for k ≤ n. At k = n = 0 both matrices are the single entry x₀ + y₀. The source gives H₆,₇ as a 28-site example with a two-by-two reduced matrix.",
+    "preparer": "site-publication-f2576600fab0c348fcfb6ec72b754c0e79a8f559",
+    "reviewer": "site-review-UGEQLMZ8VPWvk4KR02OlzGH8xr8KroxBSrAV5n06zeY",
+    "source_sha256": "c843e5e16aca8c353eab060fe37a130ff77bbc6947a71eb10efe4435737cc32e",
+    "target_digest": "bc9a97105c27ed6006b2083069a4b32a9de3a46bdcd8a8fa7be70db297f7c318"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Luca Guido Molinari"
+    ],
+    "locator": "arXiv:2206.14428v2, §5, p. 9, Conjecture 2 and its displayed matrix. The block definitions are in §3, p. 4.",
+    "path": "README.md",
+    "prior_credit": "Molinari posed Conjecture 2, gave finite examples in §5, and derived degree, symmetry and square-coefficient properties in §7. TrureTuring later formalized the complete determinant identity over commutative rings. The fixed Lean proof is credited to the TrureTuring project.",
+    "revision": "f2576600fab0c348fcfb6ec72b754c0e79a8f559",
+    "sha256": "c843e5e16aca8c353eab060fe37a130ff77bbc6947a71eb10efe4435737cc32e"
+  },
+  "source_digest": "c843e5e16aca8c353eab060fe37a130ff77bbc6947a71eb10efe4435737cc32e",
+  "sources": {
+    "README.md": {
+      "sha256": "c843e5e16aca8c353eab060fe37a130ff77bbc6947a71eb10efe4435737cc32e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.Determinant.Basic\nimport Mathlib.Data.Nat.Choose.Basic\n\n/-- The sites in rows `k` through `n`, with an offset row index and a site index. -/\nabbrev MolinariTrapezium.Site (k n : ℕ) :=\n  Σ row : Fin (n + 1 - k), Fin (2 * (row.val + k) + 1)\n\n/-- Entries of the diagonal block in source row `m`. -/\ndef MolinariTrapezium.horizontal {R : Type*} [CommRing R]\n    (x y : ℕ → R) (m s t : ℕ) : R :=\n  if m = 0 then x 0 + y 0\n  else if s + 1 = t ∨ t + 1 = s then 1\n  else if s = 0 ∧ t = 2 * m then y m\n  else if s = 2 * m ∧ t = 0 then x m\n  else 0\n\n/-- Entries of the block with matrix rows in source row `m` and columns in row `m-1`. -/\ndef MolinariTrapezium.vertical {R : Type*} [CommRing R] (s t : ℕ) : R :=\n  if s % 2 = 1 ∧ s = t + 1 then 1 else 0\n\n/-- The Hückel matrix of the retained sites, using source rows in increasing order. -/\ndef MolinariTrapezium.huckel {R : Type*} [CommRing R] (k n : ℕ) (x y : ℕ → R) :\n    Matrix (Site k n) (Site k n) R := fun a b =>\n  let m := a.1.val + k\n  let l := b.1.val + k\n  if m = l then horizontal x y m a.2.val b.2.val\n  else if m = l + 1 then vertical a.2.val b.2.val\n  else if l = m + 1 then vertical b.2.val a.2.val\n  else 0\n\n/-- The reduced Pascal matrix of §5, with the source rows ordered from `n` down to `k`. -/\ndef MolinariTrapezium.reducedPascal {R : Type*} [CommRing R]\n    (k n : ℕ) (x y : ℕ → R) : Matrix (Fin (n + 1 - k)) (Fin (n + 1 - k)) R := fun i j =>\n  if i = j then x (n - i.val) + y (n - i.val)\n  else if i.val < j.val then\n    (-1 : R) ^ (j.val - i.val) * (Nat.choose (n - i.val) (j.val - i.val) : R) * y (n - i.val)\n  else (Nat.choose (n - j.val) (i.val - j.val) : R) * x (n - j.val)\n\n/-- Molinari, arXiv:2206.14428v2, §5, Conjecture 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (R : Type) [CommRing R] (k n : ℕ), k ≤ n → ∀ (x y : ℕ → R),\n    (MolinariTrapezium.huckel k n x y).det = (MolinariTrapezium.reducedPascal k n x y).det\n",
+    "state": "preparing",
+    "target_digest": "bc9a97105c27ed6006b2083069a4b32a9de3a46bdcd8a8fa7be70db297f7c318"
+  },
+  "target_id": "proposition"
+}

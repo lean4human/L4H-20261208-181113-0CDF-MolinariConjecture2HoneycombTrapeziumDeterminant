@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both k = 0 and k = n are included, as are zero weights.",
+      "clause": "indices-and-weights",
+      "conclusion": "The identity is uniform in all admissible sizes and boundary weights.",
+      "definitions": "Natural indices represent the nonnegative integers and two functions give one independent pair of weights per source row.",
+      "dependencies": "The target uses Mathlib matrices, determinants and natural binomial coefficients. The full proof uses the fixed TrureTuring declaration at 9bab5c7c2519d9d1788252cc833805f4da5c33fa.",
+      "hypotheses": "The indices satisfy 0 ≤ k ≤ n and all row weights are independent. Lean treats the formula as a polynomial identity in a commutative ring.",
+      "nonvacuity": "The index ranges are inhabited for k ≤ n. At k = n = 0 both matrices are the single entry x₀ + y₀. The source gives H₆,₇ as a 28-site example with a two-by-two reduced matrix.",
+      "quantifiers": "Every k and n with 0 ≤ k ≤ n, and every pair of weight functions x and y.",
+      "scope_and_credit": "Luca Guido Molinari posed Conjecture 2 in 2022. The cited v2 gives examples in §5, related properties in §7, and finite reductions in §8. TrureTuring later proved the full identity in the pinned HoneycombTrapeziumHuckelDeterminant.result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 all sites are retained. At k = n there are exactly 2n+1 sites.",
+      "clause": "retained-sites",
+      "conclusion": "The Hückel matrix is indexed by (n+1)²−k² retained sites, verified by a Lean cardinality check.",
+      "definitions": "The row map r ↦ r+k retains exactly k through n. The removed rows have k² sites since their lengths sum to 1+3+⋯+(2k−1).",
+      "dependencies": "The target uses Mathlib matrices, determinants and natural binomial coefficients. The full proof uses the fixed TrureTuring declaration at 9bab5c7c2519d9d1788252cc833805f4da5c33fa.",
+      "hypotheses": "The indices satisfy 0 ≤ k ≤ n and all row weights are independent. Lean treats the formula as a polynomial identity in a commutative ring.",
+      "nonvacuity": "The index ranges are inhabited for k ≤ n. At k = n = 0 both matrices are the single entry x₀ + y₀. The source gives H₆,₇ as a 28-site example with a two-by-two reduced matrix.",
+      "quantifiers": "Each offset 0 ≤ r < n+1−k, with sites 0 ≤ s ≤ 2(r+k).",
+      "scope_and_credit": "Luca Guido Molinari posed Conjecture 2 in 2022. The cited v2 gives examples in §5, related properties in §7, and finite reductions in §8. TrureTuring later proved the full identity in the pinned HoneycombTrapeziumHuckelDeterminant.result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Row zero has one site and T₀ = [x₀+y₀]. For m>0 the end sites are never consecutive.",
+      "clause": "huckel-row-blocks",
+      "conclusion": "The diagonal blocks agree with the directed weights of §3.",
+      "definitions": "Within a row, horizontal gives 1 on consecutive sites, yₘ at (0,2m), xₘ at (2m,0), and zero elsewhere for m>0.",
+      "dependencies": "The target uses Mathlib matrices, determinants and natural binomial coefficients. The full proof uses the fixed TrureTuring declaration at 9bab5c7c2519d9d1788252cc833805f4da5c33fa.",
+      "hypotheses": "The indices satisfy 0 ≤ k ≤ n and all row weights are independent. Lean treats the formula as a polynomial identity in a commutative ring.",
+      "nonvacuity": "The index ranges are inhabited for k ≤ n. At k = n = 0 both matrices are the single entry x₀ + y₀. The source gives H₆,₇ as a 28-site example with a two-by-two reduced matrix.",
+      "quantifiers": "Every retained row m and every ordered pair of its sites.",
+      "scope_and_credit": "Luca Guido Molinari posed Conjecture 2 in 2022. The cited v2 gives examples in §5, related properties in §7, and finite reductions in §8. TrureTuring later proved the full identity in the pinned HoneycombTrapeziumHuckelDeterminant.result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single retained row has no inter-row block and nonconsecutive rows have zero entries.",
+      "clause": "huckel-inter-row-blocks",
+      "conclusion": "The inter-row blocks are those of §3 restricted to the rows retained in §5.",
+      "definitions": "When m is immediately below m−1, the odd-site and successor tests give precisely (2j+1,2j). Interchanging row and column indices gives the upper transpose.",
+      "dependencies": "The target uses Mathlib matrices, determinants and natural binomial coefficients. The full proof uses the fixed TrureTuring declaration at 9bab5c7c2519d9d1788252cc833805f4da5c33fa.",
+      "hypotheses": "The indices satisfy 0 ≤ k ≤ n and all row weights are independent. Lean treats the formula as a polynomial identity in a commutative ring.",
+      "nonvacuity": "The index ranges are inhabited for k ≤ n. At k = n = 0 both matrices are the single entry x₀ + y₀. The source gives H₆,₇ as a 28-site example with a two-by-two reduced matrix.",
+      "quantifiers": "Every ordered pair of distinct retained rows and every ordered pair of their sites.",
+      "scope_and_credit": "Luca Guido Molinari posed Conjecture 2 in 2022. The cited v2 gives examples in §5, related properties in §7, and finite reductions in §8. TrureTuring later proved the full identity in the pinned HoneycombTrapeziumHuckelDeterminant.result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = n the reduced matrix has one diagonal entry, xₙ+yₙ.",
+      "clause": "pascal-diagonal",
+      "conclusion": "The diagonal sums are xₙ+yₙ through xₖ+yₖ in that order.",
+      "definitions": "The reduced matrix uses Fin (n+1−k) and index a corresponds to source row n−a.",
+      "dependencies": "The target uses Mathlib matrices, determinants and natural binomial coefficients. The full proof uses the fixed TrureTuring declaration at 9bab5c7c2519d9d1788252cc833805f4da5c33fa.",
+      "hypotheses": "The indices satisfy 0 ≤ k ≤ n and all row weights are independent. Lean treats the formula as a polynomial identity in a commutative ring.",
+      "nonvacuity": "The index ranges are inhabited for k ≤ n. At k = n = 0 both matrices are the single entry x₀ + y₀. The source gives H₆,₇ as a 28-site example with a two-by-two reduced matrix.",
+      "quantifiers": "Each diagonal index a in 0,…,n−k.",
+      "scope_and_credit": "Luca Guido Molinari posed Conjecture 2 in 2022. The cited v2 gives examples in §5, related properties in §7, and finite reductions in §8. TrureTuring later proved the full identity in the pinned HoneycombTrapeziumHuckelDeterminant.result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The distance b−a is positive and at most n−a. The upper branch is absent for k=n.",
+      "clause": "pascal-upper",
+      "conclusion": "The first upper bands have −n yₙ, choose(n,2)yₙ, and −choose(n,3)yₙ as in §5.",
+      "definitions": "The upper entry is (−1)^(b−a) times the binomial coefficient with upper index n−a, times y at the corresponding source row.",
+      "dependencies": "The target uses Mathlib matrices, determinants and natural binomial coefficients. The full proof uses the fixed TrureTuring declaration at 9bab5c7c2519d9d1788252cc833805f4da5c33fa.",
+      "hypotheses": "The indices satisfy 0 ≤ k ≤ n and all row weights are independent. Lean treats the formula as a polynomial identity in a commutative ring.",
+      "nonvacuity": "The index ranges are inhabited for k ≤ n. At k = n = 0 both matrices are the single entry x₀ + y₀. The source gives H₆,₇ as a 28-site example with a two-by-two reduced matrix.",
+      "quantifiers": "All row and column pairs with 0 ≤ a < b ≤ n−k enter the upper-triangular branch.",
+      "scope_and_credit": "Luca Guido Molinari posed Conjecture 2 in 2022. The cited v2 gives examples in §5, related properties in §7, and finite reductions in §8. TrureTuring later proved the full identity in the pinned HoneycombTrapeziumHuckelDeterminant.result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The distance a−b is positive and at most n−b. The lower branch is absent for k=n.",
+      "clause": "pascal-lower",
+      "conclusion": "The first lower column has n xₙ, choose(n,2)xₙ and choose(n,3)xₙ as in §5.",
+      "definitions": "The lower entry uses upper index n−b, distance a−b and weight x at source row n−b.",
+      "dependencies": "The target uses Mathlib matrices, determinants and natural binomial coefficients. The full proof uses the fixed TrureTuring declaration at 9bab5c7c2519d9d1788252cc833805f4da5c33fa.",
+      "hypotheses": "The indices satisfy 0 ≤ k ≤ n and all row weights are independent. Lean treats the formula as a polynomial identity in a commutative ring.",
+      "nonvacuity": "The index ranges are inhabited for k ≤ n. At k = n = 0 both matrices are the single entry x₀ + y₀. The source gives H₆,₇ as a 28-site example with a two-by-two reduced matrix.",
+      "quantifiers": "All row and column pairs with 0 ≤ b < a ≤ n−k enter the lower-triangular branch.",
+      "scope_and_credit": "Luca Guido Molinari posed Conjecture 2 in 2022. The cited v2 gives examples in §5, related properties in §7, and finite reductions in §8. TrureTuring later proved the full identity in the pinned HoneycombTrapeziumHuckelDeterminant.result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=0 this specializes to Conjecture 1. Conjecture 3 has a different conclusion involving the permanent.",
+      "clause": "full-determinant-identity",
+      "conclusion": "Equality of the two determinants is exactly the conclusion of Conjecture 2.",
+      "definitions": "The Hückel determinant uses the retained site index and the reduced Pascal determinant uses the reversed source row index.",
+      "dependencies": "The target uses Mathlib matrices, determinants and natural binomial coefficients. The full proof uses the fixed TrureTuring declaration at 9bab5c7c2519d9d1788252cc833805f4da5c33fa.",
+      "hypotheses": "The indices satisfy 0 ≤ k ≤ n and all row weights are independent. Lean treats the formula as a polynomial identity in a commutative ring.",
+      "nonvacuity": "The index ranges are inhabited for k ≤ n. At k = n = 0 both matrices are the single entry x₀ + y₀. The source gives H₆,₇ as a 28-site example with a two-by-two reduced matrix.",
+      "quantifiers": "Every admissible k,n and the two independent weight families.",
+      "scope_and_credit": "Luca Guido Molinari posed Conjecture 2 in 2022. The cited v2 gives examples in §5, related properties in §7, and finite reductions in §8. TrureTuring later proved the full identity in the pinned HoneycombTrapeziumHuckelDeterminant.result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "582b0114b7f0ff659e68cee5137b0fcb22fcc3d85cfea92e8d103d177da80f6a",
+  "repository": "lean4human/L4H-20261208-181113-0CDF-MolinariConjecture2HoneycombTrapeziumDeterminant",
+  "reviewer_operation": "site-review-UGEQLMZ8VPWvk4KR02OlzGH8xr8KroxBSrAV5n06zeY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The bilingual text, frozen manuscript and formal target match the full equality from §5 and the defining blocks from §3. The clauses cover all sizes and independent weights, the retained site set, both kinds of Hückel blocks, all three cases of the reduced matrix, and the asserted determinant equality. The original finite examples and auxiliary identities leave the full conjecture open in v2. The pinned later formal proof covers the full target.",
+  "source_digest": "c843e5e16aca8c353eab060fe37a130ff77bbc6947a71eb10efe4435737cc32e",
+  "target_id": "proposition"
+}

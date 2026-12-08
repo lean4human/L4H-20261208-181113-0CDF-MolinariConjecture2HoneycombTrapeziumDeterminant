@@ -24,6 +24,30 @@
           "value": "它把 $(n+1)^2-k^2$ 阶 Hückel 行列式化为 $n+1-k$ 阶二项式行列式，并保留各行的独立边界权。取 $k=0$ 即得到猜想 1 的三角形行列式。"
         }
       },
+      "review": {
+        "boundary_cases": "k=0 yields the triangle of Conjecture 1, k=n yields a single retained graph row, and k=n=0 has a single graph site. The identity permits zero boundary weights.",
+        "correspondence": {
+          "conclusion": "For every retained honeycomb trapezium, its Hückel determinant equals the determinant of the displayed reduced Pascal matrix.",
+          "correspondence": "Use source row m=r+k for H and m=n−a for reduced index a. The row blocks retain the source orientations and the two reduced off-diagonal cases use the corresponding row weight.",
+          "definitions": "Site selects the retained sites, horizontal and vertical give the original blocks, huckel assembles those blocks, and reducedPascal implements each case of the displayed binomial matrix.",
+          "hypotheses": "The indices satisfy 0 ≤ k ≤ n and all row weights are independent. Lean treats the formula as a polynomial identity in a commutative ring.",
+          "reviewer": "site-review-UGEQLMZ8VPWvk4KR02OlzGH8xr8KroxBSrAV5n06zeY",
+          "scope": "The full arbitrary-size and arbitrary-row-weight Conjecture 2. The original scalar setting is covered by its commutative-ring polynomial form.",
+          "source_statement": "Luca Guido Molinari, arXiv:2206.14428v2, §5, p. 9, Conjecture 2. The blocks are defined in §3, p. 4. The same conjecture is present in v1, §5."
+        },
+        "dependencies": "The target uses Mathlib matrices, determinants and natural binomial coefficients. The full proof uses the fixed TrureTuring declaration at 9bab5c7c2519d9d1788252cc833805f4da5c33fa.",
+        "domains": "Natural size and site indices, finite square matrices, and two independent functions ℕ → R for a commutative ring R : Type.",
+        "evidence": {
+          "audit_sha256": "f5d98e2df223f69d84f5bdd0da34f2ae3ad3eada29b83cab0fd9f44b0dfe4afe",
+          "owner_pull_request": 1,
+          "proposal_sha256": "582b0114b7f0ff659e68cee5137b0fcb22fcc3d85cfea92e8d103d177da80f6a"
+        },
+        "nonvacuity": "The index ranges are inhabited for k ≤ n. At k = n = 0 both matrices are the single entry x₀ + y₀. The source gives H₆,₇ as a 28-site example with a two-by-two reduced matrix.",
+        "preparer": "site-publication-f2576600fab0c348fcfb6ec72b754c0e79a8f559",
+        "reviewer": "site-review-UGEQLMZ8VPWvk4KR02OlzGH8xr8KroxBSrAV5n06zeY",
+        "source_sha256": "c843e5e16aca8c353eab060fe37a130ff77bbc6947a71eb10efe4435737cc32e",
+        "target_digest": "bc9a97105c27ed6006b2083069a4b32a9de3a46bdcd8a8fa7be70db297f7c318"
+      },
       "source": {
         "authors": [
           "Luca Guido Molinari"
@@ -34,7 +58,7 @@
         "revision": "f2576600fab0c348fcfb6ec72b754c0e79a8f559",
         "sha256": "c843e5e16aca8c353eab060fe37a130ff77bbc6947a71eb10efe4435737cc32e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bc9a97105c27ed6006b2083069a4b32a9de3a46bdcd8a8fa7be70db297f7c318"
     }
   }
