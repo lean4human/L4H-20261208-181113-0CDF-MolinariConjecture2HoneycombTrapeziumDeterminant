@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-181113-0CDF-MolinariConjecture2HoneycombTrapeziumDeterminant",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $H_{k,n}(\\mathbf{x},\\mathbf{y})$ be the Hückel matrix of the honeycomb trapezium with $2k+1,2k+3,\\ldots,2n+1$ sites in its successive rows. Its size is $(n+1)^2-k^2$. For $0\\le a,b\\le n-k$, let $M_{k,n}$ be the reduced Pascal matrix of size $n+1-k$ given by\n\n$$\n(M_{k,n})_{ab}=\\begin{cases}\nx_{n-a}+y_{n-a} & a=b,\\\\\n(-1)^{b-a}\\binom{n-a}{b-a} y_{n-a} & a<b,\\\\\n\\binom{n-b}{a-b} x_{n-b} & a>b.\n\\end{cases}\n$$\n\nProve that $\\det H_{k,n}(\\mathbf{x},\\mathbf{y})=\\det M_{k,n}$ for all sizes and all boundary weights.",
+          "title": "Molinari’s Conjecture 2 on the determinant of a honeycomb trapezium",
+          "value": "The identity reduces the determinant of a Hückel matrix of size $(n+1)^2-k^2$ to a binomial determinant of size $n+1-k$ while retaining independent weights on every row boundary. Taking $k=0$ gives the triangular determinant in Conjecture 1."
+        },
+        "zh": {
+          "statement": "设 $H_{k,n}(\\mathbf{x},\\mathbf{y})$ 为蜂窝梯形的 Hückel 矩阵。各行依次含 $2k+1,2k+3,\\ldots,2n+1$ 个格点，矩阵阶数为 $(n+1)^2-k^2$。对 $0\\le a,b\\le n-k$，定义 $n+1-k$ 阶约化 Pascal 矩阵 $M_{k,n}$ 如下。\n\n$$\n(M_{k,n})_{ab}=\\begin{cases}\nx_{n-a}+y_{n-a} & a=b,\\\\\n(-1)^{b-a}\\binom{n-a}{b-a} y_{n-a} & a<b,\\\\\n\\binom{n-b}{a-b} x_{n-b} & a>b.\n\\end{cases}\n$$\n\n证明对任意这样的尺寸和边界权均有 $\\det H_{k,n}(\\mathbf{x},\\mathbf{y})=\\det M_{k,n}$。",
+          "title": "Molinari 猜想 2：蜂窝梯形的行列式",
+          "value": "它把 $(n+1)^2-k^2$ 阶 Hückel 行列式化为 $n+1-k$ 阶二项式行列式，并保留各行的独立边界权。取 $k=0$ 即得到猜想 1 的三角形行列式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Luca Guido Molinari"
+        ],
+        "locator": "arXiv:2206.14428v2, §5, p. 9, Conjecture 2 and its displayed matrix. The block definitions are in §3, p. 4.",
+        "path": "README.md",
+        "prior_credit": "Molinari posed Conjecture 2, gave finite examples in §5, and derived degree, symmetry and square-coefficient properties in §7. TrureTuring later formalized the complete determinant identity over commutative rings. The fixed Lean proof is credited to the TrureTuring project.",
+        "revision": "f2576600fab0c348fcfb6ec72b754c0e79a8f559",
+        "sha256": "c843e5e16aca8c353eab060fe37a130ff77bbc6947a71eb10efe4435737cc32e"
+      },
+      "state": "preparing",
+      "target_digest": "bc9a97105c27ed6006b2083069a4b32a9de3a46bdcd8a8fa7be70db297f7c318"
+    }
+  }
 }
